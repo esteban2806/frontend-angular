@@ -1,0 +1,89 @@
+<div class="container">
+  <h1>🏆 Mini Liga Web 🏆</h1>
+  <p>
+    Bienvenido al panel principal de la liga. Aquí puedes registrar equipos, ver los
+    partidos y consultar la tabla de posiciones.
+  </p>
+
+  <!-- Registro de Equipos -->
+  <section class="bloque">
+    <h2>⚙️ Registro de Equipos</h2>
+    <form (submit)="$event.preventDefault(); registrarEquipo()">
+      <label>Nombre del Equipo:</label>
+      <input
+        type="text"
+        [(ngModel)]="nuevoEquipo"
+        name="equipo"
+        placeholder="Ej: Tigres FC"
+        required
+      />
+      <button type="submit">Registrar</button>
+    </form>
+
+    <h3>Equipos Registrados</h3>
+    <ul>
+      <li *ngFor="let e of equipos">{{ e.name }}
+        <button (click)="eliminarEquipo(e.id)" style="margin-left: 10px; color: white; background: crimson; border: none; padding: 3px 6px; border-radius: 4px;">
+      Eliminar
+    </button>
+      </li>
+    </ul>
+  </section>
+  <!-- Partidos -->
+  <section class="bloque">
+    <h2>📅 Partidos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Equipo Local</th>
+          <th>Equipo Visitante</th>
+          <th>Resultado</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let partido of partidos">
+          <td>{{ partido.home_team }}</td>
+          <td>{{ partido.away_team }}</td>
+          <td>
+            <input type="number" [(ngModel)]="partido.home_goals" style="width: 50px;">
+            -
+            <input type="number" [(ngModel)]="partido.away_goals" style="width: 50px;">
+          </td>
+          <td>
+            <button (click)="actualizarResultado(partido.id, partido.home_goals, partido.away_goals)">
+              Actualizar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Tabla de Posiciones -->
+  <section class="bloque">
+    <h2>📊 Tabla de Posiciones</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Equipo</th>
+          <th>PJ</th>
+          <th>PG</th>
+          <th>PE</th>
+          <th>PP</th>
+          <th>Puntos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let fila of tablaPosiciones">
+          <td>{{ fila.equipo }}</td>
+          <td>{{ fila.pj }}</td>
+          <td>{{ fila.pg }}</td>
+          <td>{{ fila.pe }}</td>
+          <td>{{ fila.pp }}</td>
+          <td>{{ fila.puntos }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
